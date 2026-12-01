@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITÁN Gimnasio | Mendoza</title>
+  <meta name="description" content="Tu mejor versión está en TITÁN Gimnasio. Entrenamiento, salud y bienestar.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --red: #ed101d;
+      --red-bright: #ff2230;
+      --red-dark: #9e0008;
+      --bg: #050506;
+      --glass-dark: rgba(12, 12, 15, 0.68);
+      --glass-heavy: rgba(9, 9, 11, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-red: rgba(237, 16, 29, 0.45);
+      --muted: #c9c9cf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(237, 16, 29, 0.13), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(237, 16, 29, 0.1), transparent 45%),
+        var(--bg);
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR TRANSLÚCIDO ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 3.5%;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 2px 0;
+    }
+
+    .logo-link img {
+      display: block;
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75));
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      position: relative;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e6e6eb;
+      padding: 6px 2px;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--red-bright);
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--red-bright));
+      box-shadow: 0 0 12px rgba(237, 16, 29, 0.85);
+      border-radius: 2px;
+    }
+
+    /* ================= REDES SOCIALES DESTACADAS EN HEADER ================= */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .social-pill svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .social-pill.ig {
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.22), rgba(131, 58, 180, 0.22));
+      border: 1px solid rgba(255, 77, 141, 0.5);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(225, 48, 108, 0.25);
+    }
+
+    .social-pill.ig svg {
+      color: #ff4d8d;
+    }
+
+    .social-pill.ig:hover {
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.42), rgba(253, 29, 29, 0.35));
+      border-color: #ff6aa0;
+      box-shadow: 0 0 24px rgba(225, 48, 108, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .social-pill.wa {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(37, 211, 102, 0.22);
+    }
+
+    .social-pill.wa svg {
+      color: #3df282;
+    }
+
+    .social-pill.wa:hover {
+      background: rgba(37, 211, 102, 0.32);
+      border-color: #5cff9a;
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border-red);
+      background: linear-gradient(180deg, rgba(237, 16, 29, 0.85), rgba(160, 0, 8, 0.9));
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(237, 16, 29, 0.38);
+      transition: 0.25s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(237, 16, 29, 0.65);
+    }
+
+    .btn-header svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      font-size: 24px;
+      color: #ffffff;
+      padding: 4px 10px;
+    }
+
+    /* ================= BARRA FLOTANTE LATERAL DE REDES ================= */
+    .floating-socials {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(12, 12, 16, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .float-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .float-btn.ig {
+      border: 1.5px solid rgba(255, 77, 141, 0.65);
+      box-shadow: 0 0 22px rgba(225, 48, 108, 0.35);
+    }
+
+    .float-btn.ig svg {
+      color: #ff4d8d;
+    }
+
+    .float-btn.ig:hover {
+      background: linear-gradient(135deg, #e1306c, #c13584);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(225, 48, 108, 0.7);
+    }
+
+    .float-btn.ig:hover svg {
+      color: #ffffff;
+    }
+
+    .float-btn.wa {
+      border: 1.5px solid rgba(37, 211, 102, 0.65);
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.35);
+      animation: pulseWa 2.4s infinite;
+    }
+
+    .float-btn.wa svg {
+      color: #3df282;
+    }
+
+    .float-btn.wa:hover {
+      background: #25d366;
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(37, 211, 102, 0.75);
+    }
+
+    .float-btn.wa:hover svg {
+      color: #06180c;
+    }
+
+    .float-tooltip {
+      position: absolute;
+      right: 62px;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(10, 10, 14, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .float-btn:hover .float-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @keyframes pulseWa {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ================= HERO CON CAPAS TRANSLÚCIDAS ================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 60px 6% 36px;
+      overflow: hidden;
+      background-color: #070709;
+      background-image:
+        linear-gradient(95deg, rgba(6, 6, 8, 0.9) 0%, rgba(10, 10, 14, 0.68) 48%, rgba(8, 8, 10, 0.34) 76%, rgba(6, 6, 8, 0.72) 100%),
+        radial-gradient(circle at 75% 38%, rgba(237, 16, 29, 0.24), transparent 58%),
+        url('imagenes/hero.jpg');
+      background-size: cover;
+      background-position: right center;
+    }
+
+    .hero-stripe-left {
+      position: absolute;
+      top: -12%;
+      left: -38px;
+      width: 58px;
+      height: 124%;
+      background: linear-gradient(180deg, rgba(255, 30, 43, 0.92) 0%, rgba(155, 0, 8, 0.75) 55%, rgba(26, 0, 2, 0.25) 100%);
+      transform: rotate(11deg);
+      box-shadow: 0 0 36px rgba(237, 16, 29, 0.65);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-stripe-right {
+      position: absolute;
+      bottom: -15%;
+      right: -32px;
+      width: 64px;
+      height: 85%;
+      background: linear-gradient(180deg, rgba(59, 0, 4, 0.25) 0%, rgba(224, 13, 25, 0.82) 60%, rgba(255, 38, 51, 0.95) 100%);
+      transform: rotate(22deg);
+      box-shadow: 0 0 38px rgba(237, 16, 29, 0.6);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 610px;
+      margin-top: 6px;
+      padding: 28px 30px;
+      border-radius: 18px;
+      background: rgba(10, 10, 13, 0.58);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      color: #e0e0e6;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(34px, 4.8vw, 52px);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--red-bright);
+      text-shadow: 0 0 26px rgba(237, 16, 29, 0.45);
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 520px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Cinta compacta de horarios dentro del Hero */
+    .hero-hours-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-hour-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(16, 16, 22, 0.72);
+      border: 1px solid rgba(237, 16, 29, 0.36);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #f4f4f8;
+    }
+
+    .hero-hour-chip strong {
+      color: var(--red-bright);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 32px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pill.red {
+      background: linear-gradient(180deg, rgba(255, 28, 41, 0.92) 0%, rgba(168, 0, 9, 0.95) 100%);
+      border: 1px solid rgba(255, 115, 125, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 26px rgba(237, 16, 29, 0.48);
+    }
+
+    .btn-pill.red:hover {
+      box-shadow: 0 10px 32px rgba(237, 16, 29, 0.75);
+    }
+
+    .btn-pill.dark {
+      background: rgba(16, 16, 20, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-pill.dark:hover {
+      background: rgba(28, 28, 34, 0.8);
+      border-color: var(--glass-border-red);
+    }
+
+    .btn-pill svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================= BARRA DE 4 PILARES TRANSLÚCIDA ================= */
+    .pillars-wrapper {
+      position: relative;
+      margin-top: 44px;
+      padding-bottom: 18px;
+    }
+
+    .pillars-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(12, 12, 15, 0.65);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 44px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 16px;
+      gap: 10px;
+      position: relative;
+      transition: background 0.25s ease;
+    }
+
+    .pillar-item:hover {
+      background: rgba(237, 16, 29, 0.12);
+    }
+
+    .pillar-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    }
+
+    .pillar-item svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--red-bright);
+      fill: none;
+      stroke-width: 1.9;
+      filter: drop-shadow(0 0 10px rgba(237, 16, 29, 0.45));
+    }
+
+    .pillar-item span {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #f4f4f8;
+      line-height: 1.15;
+    }
+
+    .scroll-down-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(14, 14, 18, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .scroll-down-btn:hover {
+      background: rgba(237, 16, 29, 0.25);
+      border-color: var(--red-bright);
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .scroll-down-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.4;
+    }
+
+    /* ================= SECCIONES DE CONTENIDO TRANSLÚCIDAS ================= */
+    section.content-sec {
+      padding: 72px 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .sec-header {
+      margin-bottom: 34px;
+    }
+
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(14, 14, 18, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      background: rgba(20, 20, 26, 0.78);
+      border-color: var(--glass-border-red);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* ================= BLOQUE DESTACADO DE HORARIOS ================= */
+    .hours-showcase {
+      background: linear-gradient(135deg, rgba(16, 16, 22, 0.76), rgba(28, 10, 14, 0.74));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(237, 16, 29, 0.36);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px rgba(0, 0, 0, 0.58);
+      margin-bottom: 26px;
+    }
+
+    .hours-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hours-top h3 {
+      margin: 0;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: rgba(14, 14, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3df282;
+      box-shadow: 0 0 10px #3df282;
+    }
+
+    .status-badge.closed .status-dot {
+      background: #ff4d5a;
+      box-shadow: 0 0 10px #ff4d5a;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hour-box {
+      background: rgba(9, 9, 12, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .hour-days {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 6px;
+    }
+
+    .hour-time {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .hours-motto {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ================= TARJETA DE UBICACIÓN CON GOOGLE MAPS ================= */
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(237, 16, 29, 0.18);
+      border: 1px solid rgba(255, 56, 68, 0.55);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .map-link-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 28, 41, 0.92), rgba(168, 0, 9, 0.95));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(237, 16, 29, 0.5);
+    }
+
+    .map-link-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================= REPRODUCTOR DE VIDEO AUTOMÁTICO ================= */
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .video-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid rgba(237, 16, 29, 0.38);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 28px rgba(237, 16, 29, 0.18);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      background: #050507;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(8, 8, 11, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .gallery-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Banner destacado de redes sociales */
+    .social-banner {
+      margin-top: 32px;
+      padding: 32px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 16, 22, 0.78), rgba(24, 10, 14, 0.75));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .social-banner-text h3 {
+      margin: 0 0 6px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .social-banner-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .social-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-social-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-social-big svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .btn-social-big.ig {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(220, 39, 67, 0.45);
+    }
+
+    .btn-social-big.ig:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(220, 39, 67, 0.7);
+    }
+
+    .btn-social-big.wa {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-social-big.wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.68);
+    }
+
+    footer {
+      padding: 28px 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(6, 6, 8, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1240px) {
+      nav {
+        gap: 14px;
+      }
+      nav a {
+        font-size: 15px;
+      }
+      .social-pill span {
+        display: none;
+      }
+      .social-pill {
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(9, 9, 12, 0.94);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 14px 6%;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      nav a.active::after {
+        display: none;
+      }
+
+      .social-pill span {
+        display: inline;
+      }
+
+      .social-pill {
+        padding: 7px 12px;
+      }
+
+      .gallery-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .video-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .pillars-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillar-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .logo-link img {
+        height: 44px;
+      }
+      .social-pill span,
+      .btn-header span {
+        display: none;
+      }
+      .social-pill,
+      .btn-header {
+        padding: 8px 10px;
+      }
+      .hero-content {
+        padding: 20px 18px;
+      }
+      .hours-showcase {
+        padding: 22px 18px;
+      }
+      .pillars-bar {
+        grid-template-columns: 1fr;
+      }
+      .pillar-item::after {
+        display: none !important;
+      }
+      .pillar-item:not(:last-child) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .floating-socials {
+        right: 12px;
+        bottom: 16px;
+      }
+      .float-btn {
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    /* TITÁN 2.0 */
+    :root { --bg:#09090b; --muted:#d0d0d5; }
+    body { background:#09090b; }
+    header { padding:12px 5%; background:rgba(9,9,11,.92); }
+    .hero { min-height: min(820px, 90svh); padding: clamp(36px,7vw,100px) 6% 32px; justify-content:center; background-image:linear-gradient(90deg,rgba(5,5,7,.94),rgba(5,5,7,.56) 55%,rgba(5,5,7,.18)),linear-gradient(0deg,#09090b 0%,transparent 40%),url('https://images.unsplash.com/photo-1709315957145-a4bad1feef28?auto=format&fit=crop&w=2400&q=85'),url('imagenes/hero.jpg'); background-size:cover; background-position:center; }
+    .hero-content { background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0; max-width:780px; animation:rise .8s ease both; }
+    .hero h1 { font-family:'Barlow Condensed',Arial,sans-serif; font-size:clamp(54px,8vw,110px); line-height:.89; letter-spacing:-1px; max-width:760px; }
+    .hero p { font-size:16px; max-width:560px; }
+    .hero-eyebrow { color:#ff5962; }
+    .hero-stripe-left,.hero-stripe-right { opacity:.35; }
+    .pillars-wrapper { margin-top:55px; }
+    .pillars-bar { background:rgba(12,12,15,.8); border-radius:10px; }
+    section.content-sec { padding:clamp(52px,7vw,96px) 6%; }
+    .sec-title { font-size:clamp(36px,5vw,64px); line-height:1; }
+    .card { background:#141417; border-radius:12px; box-shadow:none; backdrop-filter:none; }
+    #nosotros .card { border-top:3px solid var(--red); }
+    #clases { background:#101013; }
+    #clases .card { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+    .activity-image { width:100%; height:230px; object-fit:cover; display:block; transition:transform .5s; background:#222; }
+    #clases .card:hover .activity-image { transform:scale(1.035); }
+    .activity-body { padding:24px; flex:1; display:flex; flex-direction:column; gap:12px; }
+    .activity-body p { flex:1; }
+    .activity-link { color:#ff5962; font-weight:800; font-size:13px; }
+    .photo-note { font-size:12px; color:var(--muted); margin-top:16px; }
+    .map-embed { width:100%; height:320px; border:0; border-radius:12px; margin-top:24px; display:block; }
+    .cta-final { text-align:center; padding:70px 6%; background:linear-gradient(125deg,#37090e,#131316 65%); border-top:1px solid #742029; }
+    .cta-final h2 { font:800 clamp(38px,6vw,72px)/1 'Barlow Condensed',Arial,sans-serif; margin:0 0 20px; }
+    :focus-visible { outline:3px solid #ff626c; outline-offset:4px; }
+    @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .reveal-ready .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s,transform .65s; }
+    .reveal-ready .reveal.visible { opacity:1; transform:none; }
+    @media(max-width:640px) { header { padding:8px 3%; gap:6px; } .header-actions { gap:5px; } .hero { min-height:auto; padding:55px 6% 26px; } .hero h1 { font-size:clamp(48px,12vw,72px); } .pillars-bar { grid-template-columns:repeat(2,1fr); } .pillar-item { padding:14px 8px; } .pillar-item span { font-size:14px; } .hero-buttons .btn-pill { width:100%; } .grid-cards,.hours-grid { grid-template-columns:minmax(0,1fr); } .activity-image { height:200px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } .reveal-ready .reveal { opacity:1; transform:none; } }
+
+    /* Portada cinematografica */
+    .hero {background-image:none; min-height:85svh;}
+    .hero::before {content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.90),rgba(5,5,7,.48) 52%,rgba(5,5,7,.12)),linear-gradient(0deg,#09090b,transparent 35%),url('https://images.unsplash.com/photo-1709315957145-a4bad1feef28?auto=format&fit=crop&w=2400&q=85') center 45% / cover no-repeat,url('imagenes/hero.jpg') center / cover no-repeat;animation:titanZoom 18s ease-in-out infinite alternate;}
+    .hero::after {content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 95% 45%,rgba(237,16,29,.22),transparent 55%);}
+    @keyframes titanZoom {from {transform:scale(1);} to {transform:scale(1.055);}}
+    @media(max-width:640px){.hero {min-height:75svh;} .hero::before{background-position:center,center,60% center,center;}}
+    @media(prefers-reduced-motion:reduce){.hero::before{animation:none;}}
+
+    /* LOGO INSTITUCIONAL AL PIE */
+    .footer-brand {
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .footer-brand img {
+      display: block;
+      width: auto;
+      height: 105px;
+      max-width: 85vw;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(237,16,29,.25));
+    }
+    @media (max-width: 640px) {
+      .footer-brand img { height: 80px; }
+      footer { justify-content: center; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    .news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+    .news-card{overflow:hidden;padding:0}
+    .news-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+    .news-body{padding:24px}
+    .news-body p{white-space:pre-wrap;margin-bottom:18px}
+    .news-empty{color:var(--muted)}
+
+    .news-video-card{
+      grid-column:1/-1;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      align-items:center;
+      gap:24px;
+      border-color:var(--red);
+      overflow:hidden;
+      padding:24px;
+    }
+
+    @media (max-width: 820px) {
+      .news-video-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo-link" href="#inicio" aria-label="TITÁN Gimnasio">
+      <img src="imagenes/logo.png" alt="Logo TITÁN Gimnasio">
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" id="menuToggle">
+      ☰
+    </button>
+
+    <nav id="mainNav">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#clases">Clases</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="social-pill ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+
+      <a class="social-pill wa" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.69-8.23 8.23-8.23 2.2 0 4.27.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.82c0 4.54-3.69 8.24-8.22 8.24zm4.51-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <a class="btn-header" href="#ubicacion">
+        <span>Visitanos</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="floating-socials" aria-label="Accesos rápidos">
+    <a class="float-btn ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Seguinos en Instagram">
+      <span class="float-tooltip">Instagram</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+      </svg>
+    </a>
+    <a class="float-btn wa" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
+      <span class="float-tooltip">WhatsApp</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.69-8.23 8.23-8.23 2.2 0 4.27.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.82c0 4.54-3.69 8.24-8.22 8.24zm4.51-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.98-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
+      </svg>
+    </a>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-stripe-left"></div>
+      <div class="hero-stripe-right"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">Mendoza · Entrenamiento y bienestar</div>
+        <h1>Tu mejor <span>versión</span> empieza acá</h1>
+        <p>Fuerza, acondicionamiento físico y acompañamiento real para entrenar a tu ritmo con equipamiento completo y ambiente cercano.</p>
+
+        <div class="hero-hours-strip">
+          <div class="hero-hour-chip"><strong>Lun a Vie:</strong> 07:00 – 22:00</div>
+          <div class="hero-hour-chip"><strong>Sábados:</strong> 09:00 – 14:00</div>
+        </div>
+
+        <div class="hero-buttons">
+          <a class="btn-pill red" href="#clases">Ver actividades</a>
+          <a class="btn-pill dark" href="#horarios">Consultar horarios</a>
+        </div>
+      </div>
+
+      <div class="pillars-wrapper">
+        <div class="pillars-bar">
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5v14M3 8h3M18 8h3M3 16h3M18 16h3M6 12h12"/></svg>
+            <span>Musculación y fuerza</span>
+          </div>
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Entrenamiento funcional</span>
+          </div>
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Seguimiento personalizado</span>
+          </div>
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span>Horarios amplios</span>
+          </div>
+        </div>
+
+        <a class="scroll-down-btn" href="#nosotros" aria-label="Bajar a Nosotros">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="content-sec reveal" id="nosotros">
+      <div class="sec-header">
+        <div class="sec-tag">Identidad y espacio</div>
+        <h2 class="sec-title">Nosotros</h2>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Enfoque progresivo</h3>
+          <p>Rutinas adaptadas a cada nivel, desde quienes dan sus primeros pasos hasta quienes buscan mejorar rendimiento y composición corporal.</p>
+        </article>
+        <article class="card">
+          <h3>Equipamiento completo</h3>
+          <p>Zona de peso libre, máquinas, poleas y espacio funcional pensados para entrenar sin perder tiempo ni comodidad.</p>
+        </article>
+        <article class="card">
+          <h3>Comunidad en Mendoza</h3>
+          <p>Un espacio cercano y constante donde el hábito y el buen trato sostienen los resultados a lo largo del año.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-sec reveal" id="clases">
+      <div class="sec-header">
+        <div class="sec-tag">Modalidades de entrenamiento</div>
+        <h2 class="sec-title">Clases y zonas</h2>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <img class="activity-image" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Zona de musculación y peso libre">
+          <div class="activity-body">
+            <h3>Musculación</h3>
+            <p>Trabajo de fuerza, hipertrofia y técnica con planificación periódica y seguimiento en sala.</p>
+            <a class="activity-link" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer">Consultar cupos →</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="activity-image" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80" alt="Entrenamiento funcional">
+          <div class="activity-body">
+            <h3>Funcional</h3>
+            <p>Circuitos dinámicos de movilidad, potencia, resistencia cardiovascular y coordinación en grupo.</p>
+            <a class="activity-link" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer">Consultar cupos →</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="activity-image" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80" alt="Acondicionamiento y salud">
+          <div class="activity-body">
+            <h3>Acondicionamiento</h3>
+            <p>Sesiones orientadas a postura, movilidad articular, salud general y bienestar cotidiano.</p>
+            <a class="activity-link" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer">Consultar cupos →</a>
+          </div>
+        </article>
+      </div>
+      <p class="photo-note">Imágenes ilustrativas de referencia para las áreas de entrenamiento.</p>
+    </section>
+
+    <section class="content-sec reveal" id="horarios">
+      <div class="sec-header">
+        <div class="sec-tag">Disponibilidad semanal</div>
+        <h2 class="sec-title">Horarios</h2>
+      </div>
+
+      <div class="hours-showcase">
+        <div class="hours-top">
+          <h3>Franjas de atención</h3>
+          <span class="status-badge" id="gymStatusBadge">
+            <span class="status-dot"></span>
+            <span id="gymStatusText">Verificando estado...</span>
+          </span>
+        </div>
+
+        <div class="hours-grid">
+          <div class="hour-box">
+            <div class="hour-days">Lunes a Viernes</div>
+            <div class="hour-time">07:00 – 22:00</div>
+          </div>
+          <div class="hour-box">
+            <div class="hour-days">Sábados</div>
+            <div class="hour-time">09:00 – 14:00</div>
+          </div>
+          <div class="hour-box">
+            <div class="hour-days">Domingos y feriados</div>
+            <div class="hour-time">Cerrado</div>
+          </div>
+        </div>
+
+        <p class="hours-motto">Consultá por mensajes si necesitás coordinar horarios especiales o pases de prueba.</p>
+      </div>
+    </section>
+
+    <section class="content-sec reveal" id="novedades">
+      <div class="sec-header">
+        <div class="sec-tag">Actualizaciones y recorridos</div>
+        <h2 class="sec-title">Novedades</h2>
+      </div>
+
+      <div class="news-grid">
+        <article class="card news-video-card">
+          <div class="video-frame">
+            <span class="video-badge">Recorrido</span>
+            <video src="videos/recorrido.mp4" autoplay muted loop playsinline controls></video>
+          </div>
+          <div class="news-body">
+            <h3>Viví el clima de entrenamiento</h3>
+            <p>Conocé el espacio, las áreas de trabajo y las propuestas vigentes de la temporada en Mendoza.</p>
+            <a class="btn-pill red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="social-banner">
+        <div class="social-banner-text">
+          <h3>¿Querés empezar esta semana?</h3>
+          <p>Escribinos por WhatsApp para conocer planes, cuotas y disponibilidad.</p>
+        </div>
+        <div class="social-banner-actions">
+          <a class="btn-social-big wa" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn-social-big ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-sec reveal" id="ubicacion">
+      <div class="sec-header">
+        <div class="sec-tag">Cómo llegar</div>
+        <h2 class="sec-title">Ubicación</h2>
+      </div>
+      <div class="card">
+        <h3>TITÁN Gimnasio · Mendoza</h3>
+        <p>Provincia de Mendoza, Argentina. Tocá el botón para abrir la ubicación exacta y calcular tu ruta.</p>
+        <a class="map-link-btn" href="https://maps.google.com/?q=Mendoza,Argentina" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
+        <iframe
+          class="map-embed"
+          title="Mapa de ubicación en Mendoza"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-68.92%2C-32.96%2C-68.78%2C-32.85&layer=mapnik">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="cta-final reveal">
+      <h2>Constancia hoy, resultados mañana</h2>
+      <a class="btn-pill red" href="https://wa.me/5492610000000" target="_blank" rel="noopener noreferrer">Reservar mi lugar</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="imagenes/logo.png" alt="TITÁN Gimnasio">
+    </div>
+    <div>© <span id="year"></span> TITÁN Gimnasio. Todos los derechos reservados.</div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#clases">Clases</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ubicacion">Ubicación</a>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('reveal-ready');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      mainNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    const badge = document.getElementById('gymStatusBadge');
+    const statusText = document.getElementById('gymStatusText');
+    if (badge && statusText) {
+      const now = new Date();
+      const day = now.getDay();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      let isOpen = false;
+      if (day >= 1 && day <= 5) {
+        isOpen = mins >= 7 * 60 && mins < 22 * 60;
+      } else if (day === 6) {
+        isOpen = mins >= 9 * 60 && mins < 14 * 60;
+      }
+      statusText.textContent = isOpen ? 'Abierto ahora' : 'Cerrado ahora';
+      badge.classList.toggle('closed', !isOpen);
+    }
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => obs.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const sections = Array.from(navLinks).map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const pos = window.scrollY + 140;
+      let currentId = sections[0]?.id || '';
+      for (const sec of sections) {
+        if (sec.offsetTop <= pos) currentId = sec.id;
+      }
+      navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
+    }, { passive: true });
+  </script>
+</body>
+</html>

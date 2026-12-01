@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITÁN Gimnasio | Mendoza</title>
+  <meta name="description" content="Tu mejor versión está en TITÁN Gimnasio. Entrenamiento, salud y bienestar.">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --red: #ed101d;
+      --red-bright: #ff2230;
+      --red-dark: #9e0008;
+      --bg: #050506;
+      --glass-dark: rgba(12, 12, 15, 0.68);
+      --glass-heavy: rgba(9, 9, 11, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-red: rgba(237, 16, 29, 0.45);
+      --muted: #c9c9cf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(237, 16, 29, 0.13), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(237, 16, 29, 0.1), transparent 45%),
+        var(--bg);
+      color: #ffffff;
+      font-family: 'Montserrat', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR TRANSLÚCIDO ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 8, 10, 0.72);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 3.5%;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 2px 0;
+    }
+
+    .logo-link img {
+      display: block;
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.75));
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      position: relative;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #e6e6eb;
+      padding: 6px 2px;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--red-bright);
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--red-bright));
+      box-shadow: 0 0 12px rgba(237, 16, 29, 0.85);
+      border-radius: 2px;
+    }
+
+    /* ================= REDES SOCIALES DESTACADAS EN HEADER ================= */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .social-pill svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .social-pill.ig {
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.22), rgba(131, 58, 180, 0.22));
+      border: 1px solid rgba(255, 77, 141, 0.5);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(225, 48, 108, 0.25);
+    }
+
+    .social-pill.ig svg {
+      color: #ff4d8d;
+    }
+
+    .social-pill.ig:hover {
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.42), rgba(253, 29, 29, 0.35));
+      border-color: #ff6aa0;
+      box-shadow: 0 0 24px rgba(225, 48, 108, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .social-pill.wa {
+      background: rgba(37, 211, 102, 0.16);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(37, 211, 102, 0.22);
+    }
+
+    .social-pill.wa svg {
+      color: #3df282;
+    }
+
+    .social-pill.wa:hover {
+      background: rgba(37, 211, 102, 0.32);
+      border-color: #5cff9a;
+      box-shadow: 0 0 24px rgba(37, 211, 102, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--glass-border-red);
+      background: linear-gradient(180deg, rgba(237, 16, 29, 0.85), rgba(160, 0, 8, 0.9));
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(237, 16, 29, 0.38);
+      transition: 0.25s ease;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(237, 16, 29, 0.65);
+    }
+
+    .btn-header svg {
+      width: 15px;
+      height: 15px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      font-size: 24px;
+      color: #ffffff;
+      padding: 4px 10px;
+    }
+
+    /* ================= BARRA FLOTANTE LATERAL DE REDES ================= */
+    .floating-socials {
+      position: fixed;
+      right: 18px;
+      bottom: 24px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(12, 12, 16, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .float-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .float-btn.ig {
+      border: 1.5px solid rgba(255, 77, 141, 0.65);
+      box-shadow: 0 0 22px rgba(225, 48, 108, 0.35);
+    }
+
+    .float-btn.ig svg {
+      color: #ff4d8d;
+    }
+
+    .float-btn.ig:hover {
+      background: linear-gradient(135deg, #e1306c, #c13584);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(225, 48, 108, 0.7);
+    }
+
+    .float-btn.ig:hover svg {
+      color: #ffffff;
+    }
+
+    .float-btn.wa {
+      border: 1.5px solid rgba(37, 211, 102, 0.65);
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.35);
+      animation: pulseWa 2.4s infinite;
+    }
+
+    .float-btn.wa svg {
+      color: #3df282;
+    }
+
+    .float-btn.wa:hover {
+      background: #25d366;
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(37, 211, 102, 0.75);
+    }
+
+    .float-btn.wa:hover svg {
+      color: #06180c;
+    }
+
+    .float-tooltip {
+      position: absolute;
+      right: 62px;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(10, 10, 14, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .float-btn:hover .float-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @keyframes pulseWa {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* ================= HERO CON CAPAS TRANSLÚCIDAS ================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 60px 6% 36px;
+      overflow: hidden;
+      background-color: #070709;
+      background-image:
+        linear-gradient(95deg, rgba(6, 6, 8, 0.9) 0%, rgba(10, 10, 14, 0.68) 48%, rgba(8, 8, 10, 0.34) 76%, rgba(6, 6, 8, 0.72) 100%),
+        radial-gradient(circle at 75% 38%, rgba(237, 16, 29, 0.24), transparent 58%),
+        url('imagenes/hero.jpg');
+      background-size: cover;
+      background-position: right center;
+    }
+
+    .hero-stripe-left {
+      position: absolute;
+      top: -12%;
+      left: -38px;
+      width: 58px;
+      height: 124%;
+      background: linear-gradient(180deg, rgba(255, 30, 43, 0.92) 0%, rgba(155, 0, 8, 0.75) 55%, rgba(26, 0, 2, 0.25) 100%);
+      transform: rotate(11deg);
+      box-shadow: 0 0 36px rgba(237, 16, 29, 0.65);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-stripe-right {
+      position: absolute;
+      bottom: -15%;
+      right: -32px;
+      width: 64px;
+      height: 85%;
+      background: linear-gradient(180deg, rgba(59, 0, 4, 0.25) 0%, rgba(224, 13, 25, 0.82) 60%, rgba(255, 38, 51, 0.95) 100%);
+      transform: rotate(22deg);
+      box-shadow: 0 0 38px rgba(237, 16, 29, 0.6);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 610px;
+      margin-top: 6px;
+      padding: 28px 30px;
+      border-radius: 18px;
+      background: rgba(10, 10, 13, 0.58);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 3.8px;
+      text-transform: uppercase;
+      color: #e0e0e6;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(34px, 4.8vw, 52px);
+      font-weight: 900;
+      line-height: 1.07;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      color: var(--red-bright);
+      text-shadow: 0 0 26px rgba(237, 16, 29, 0.45);
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 520px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Cinta compacta de horarios dentro del Hero */
+    .hero-hours-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-hour-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(16, 16, 22, 0.72);
+      border: 1px solid rgba(237, 16, 29, 0.36);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #f4f4f8;
+    }
+
+    .hero-hour-chip strong {
+      color: var(--red-bright);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 32px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-pill.red {
+      background: linear-gradient(180deg, rgba(255, 28, 41, 0.92) 0%, rgba(168, 0, 9, 0.95) 100%);
+      border: 1px solid rgba(255, 115, 125, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 26px rgba(237, 16, 29, 0.48);
+    }
+
+    .btn-pill.red:hover {
+      box-shadow: 0 10px 32px rgba(237, 16, 29, 0.75);
+    }
+
+    .btn-pill.dark {
+      background: rgba(16, 16, 20, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-pill.dark:hover {
+      background: rgba(28, 28, 34, 0.8);
+      border-color: var(--glass-border-red);
+    }
+
+    .btn-pill svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================= BARRA DE 4 PILARES TRANSLÚCIDA ================= */
+    .pillars-wrapper {
+      position: relative;
+      margin-top: 44px;
+      padding-bottom: 18px;
+    }
+
+    .pillars-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(12, 12, 15, 0.65);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 44px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 16px;
+      gap: 10px;
+      position: relative;
+      transition: background 0.25s ease;
+    }
+
+    .pillar-item:hover {
+      background: rgba(237, 16, 29, 0.12);
+    }
+
+    .pillar-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+    }
+
+    .pillar-item svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--red-bright);
+      fill: none;
+      stroke-width: 1.9;
+      filter: drop-shadow(0 0 10px rgba(237, 16, 29, 0.45));
+    }
+
+    .pillar-item span {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #f4f4f8;
+      line-height: 1.15;
+    }
+
+    .scroll-down-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(14, 14, 18, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .scroll-down-btn:hover {
+      background: rgba(237, 16, 29, 0.25);
+      border-color: var(--red-bright);
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    .scroll-down-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.4;
+    }
+
+    /* ================= SECCIONES DE CONTENIDO TRANSLÚCIDAS ================= */
+    section.content-sec {
+      padding: 72px 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .sec-header {
+      margin-bottom: 34px;
+    }
+
+    .sec-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(14, 14, 18, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 32px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      background: rgba(20, 20, 26, 0.78);
+      border-color: var(--glass-border-red);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 24px;
+      text-transform: uppercase;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    /* ================= BLOQUE DESTACADO DE HORARIOS ================= */
+    .hours-showcase {
+      background: linear-gradient(135deg, rgba(16, 16, 22, 0.76), rgba(28, 10, 14, 0.74));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(237, 16, 29, 0.36);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px rgba(0, 0, 0, 0.58);
+      margin-bottom: 26px;
+    }
+
+    .hours-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hours-top h3 {
+      margin: 0;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: rgba(14, 14, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3df282;
+      box-shadow: 0 0 10px #3df282;
+    }
+
+    .status-badge.closed .status-dot {
+      background: #ff4d5a;
+      box-shadow: 0 0 10px #ff4d5a;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hour-box {
+      background: rgba(9, 9, 12, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .hour-days {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--red-bright);
+      margin-bottom: 6px;
+    }
+
+    .hour-time {
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.05;
+    }
+
+    .hours-motto {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ================= TARJETA DE UBICACIÓN CON GOOGLE MAPS ================= */
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(237, 16, 29, 0.18);
+      border: 1px solid rgba(255, 56, 68, 0.55);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .map-link-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 28, 41, 0.92), rgba(168, 0, 9, 0.95));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(237, 16, 29, 0.5);
+    }
+
+    .map-link-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* ================= REPRODUCTOR DE VIDEO AUTOMÁTICO ================= */
+    .gallery-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .video-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(10, 10, 14, 0.72);
+      border: 1px solid rgba(237, 16, 29, 0.38);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 28px rgba(237, 16, 29, 0.18);
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      background: #050507;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(8, 8, 11, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .gallery-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Banner destacado de redes sociales */
+    .social-banner {
+      margin-top: 32px;
+      padding: 32px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 16, 22, 0.78), rgba(24, 10, 14, 0.75));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .social-banner-text h3 {
+      margin: 0 0 6px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .social-banner-text p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .social-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-social-big {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-family: 'Barlow Condensed', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-social-big svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .btn-social-big.ig {
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(220, 39, 67, 0.45);
+    }
+
+    .btn-social-big.ig:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(220, 39, 67, 0.7);
+    }
+
+    .btn-social-big.wa {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      box-shadow: 0 8px 26px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-social-big.wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.68);
+    }
+
+    footer {
+      padding: 28px 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(6, 6, 8, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1240px) {
+      nav {
+        gap: 14px;
+      }
+      nav a {
+        font-size: 15px;
+      }
+      .social-pill span {
+        display: none;
+      }
+      .social-pill {
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(9, 9, 12, 0.94);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 14px 6%;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      nav a.active::after {
+        display: none;
+      }
+
+      .social-pill span {
+        display: inline;
+      }
+
+      .social-pill {
+        padding: 7px 12px;
+      }
+
+      .gallery-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .video-frame {
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .pillars-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillar-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .logo-link img {
+        height: 44px;
+      }
+      .social-pill span,
+      .btn-header span {
+        display: none;
+      }
+      .social-pill,
+      .btn-header {
+        padding: 8px 10px;
+      }
+      .hero-content {
+        padding: 20px 18px;
+      }
+      .hours-showcase {
+        padding: 22px 18px;
+      }
+      .pillars-bar {
+        grid-template-columns: 1fr;
+      }
+      .pillar-item::after {
+        display: none !important;
+      }
+      .pillar-item:not(:last-child) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .floating-socials {
+        right: 12px;
+        bottom: 16px;
+      }
+      .float-btn {
+        width: 46px;
+        height: 46px;
+      }
+    }
+  
+/* TITÁN 2.0 */
+:root { --bg:#09090b; --muted:#d0d0d5; }
+body { background:#09090b; }
+header { padding:12px 5%; background:rgba(9,9,11,.92); }
+.hero { min-height: min(820px, 90svh); padding: clamp(36px,7vw,100px) 6% 32px; justify-content:center; background-image:linear-gradient(90deg,rgba(5,5,7,.94),rgba(5,5,7,.56) 55%,rgba(5,5,7,.18)),linear-gradient(0deg,#09090b 0%,transparent 40%),url('https://images.unsplash.com/photo-1709315957145-a4bad1feef28?auto=format&fit=crop&w=2400&q=85'),url('imagenes/hero.jpg'); background-size:cover; background-position:center; }
+.hero-content { background:none; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0; max-width:780px; animation:rise .8s ease both; }
+.hero h1 { font-family:'Barlow Condensed',Arial,sans-serif; font-size:clamp(54px,8vw,110px); line-height:.89; letter-spacing:-1px; max-width:760px; }
+.hero p { font-size:16px; max-width:560px; }
+.hero-eyebrow { color:#ff5962; }
+.hero-stripe-left,.hero-stripe-right { opacity:.35; }
+.pillars-wrapper { margin-top:55px; }
+.pillars-bar { background:rgba(12,12,15,.8); border-radius:10px; }
+section.content-sec { padding:clamp(52px,7vw,96px) 6%; }
+.sec-title { font-size:clamp(36px,5vw,64px); line-height:1; }
+.card { background:#141417; border-radius:12px; box-shadow:none; backdrop-filter:none; }
+#nosotros .card { border-top:3px solid var(--red); }
+#clases { background:#101013; }
+#clases .card { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+.activity-image { width:100%; height:230px; object-fit:cover; display:block; transition:transform .5s; background:#222; }
+#clases .card:hover .activity-image { transform:scale(1.035); }
+.activity-body { padding:24px; flex:1; display:flex; flex-direction:column; gap:12px; }
+.activity-body p { flex:1; }
+.activity-link { color:#ff5962; font-weight:800; font-size:13px; }
+.photo-note { font-size:12px; color:var(--muted); margin-top:16px; }
+.map-embed { width:100%; height:320px; border:0; border-radius:12px; margin-top:24px; display:block; }
+.cta-final { text-align:center; padding:70px 6%; background:linear-gradient(125deg,#37090e,#131316 65%); border-top:1px solid #742029; }
+.cta-final h2 { font:800 clamp(38px,6vw,72px)/1 'Barlow Condensed',Arial,sans-serif; margin:0 0 20px; }
+:focus-visible { outline:3px solid #ff626c; outline-offset:4px; }
+@keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.reveal-ready .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s,transform .65s; }
+.reveal-ready .reveal.visible { opacity:1; transform:none; }
+@media(max-width:640px) { header { padding:8px 3%; gap:6px; } .header-actions { gap:5px; } .hero { min-height:auto; padding:55px 6% 26px; } .hero h1 { font-size:clamp(48px,12vw,72px); } .pillars-bar { grid-template-columns:repeat(2,1fr); } .pillar-item { padding:14px 8px; } .pillar-item span { font-size:14px; } .hero-buttons .btn-pill { width:100%; } .grid-cards,.hours-grid { grid-template-columns:minmax(0,1fr); } .activity-image { height:200px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } .reveal-ready .reveal { opacity:1; transform:none; } }
+
+  
+/* Portada cinematografica */
+.hero {background-image:none; min-height:85svh;}
+.hero::before {content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.90),rgba(5,5,7,.48) 52%,rgba(5,5,7,.12)),linear-gradient(0deg,#09090b,transparent 35%),url('https://images.unsplash.com/photo-1709315957145-a4bad1feef28?auto=format&fit=crop&w=2400&q=85') center 45% / cover no-repeat,url('imagenes/hero.jpg') center / cover no-repeat;animation:titanZoom 18s ease-in-out infinite alternate;}
+.hero::after {content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 95% 45%,rgba(237,16,29,.22),transparent 55%);}
+@keyframes titanZoom {from {transform:scale(1);} to {transform:scale(1.055);}}
+@media(max-width:640px){.hero {min-height:75svh;} .hero::before{background-position:center,center,60% center,center;}}
+@media(prefers-reduced-motion:reduce){.hero::before{animation:none;}}
+
+
+    /* LOGO INSTITUCIONAL AL PIE */
+    .footer-brand {
+      flex: 0 0 100%;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .footer-brand img {
+      display: block;
+      width: auto;
+      height: 105px;
+      max-width: 85vw;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(237,16,29,.25));
+    }
+    @media (max-width: 640px) {
+      .footer-brand img { height: 80px; }
+      footer { justify-content: center; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}.news-card{overflow:hidden;padding:0}.news-card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.news-body{padding:24px}.news-body p{white-space:pre-wrap;margin-bottom:18px}.news-empty{color:var(--muted)}
+
+.news-video-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;border-color:var(--red);overflow:hidden}.news-video-card video{width:100%;max-height:540px;object-fit:contain;background:#050506;display:block}.news-video-card h3{font-size:clamp(32px,5vw,64px);color:var(--red-bright);line-height:1.05}.news-video-card .news-body{padding:clamp(20px,4vw,50px)}@media(max-width:700px){.news-video-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <a href="#inicio" class="logo-link" aria-label="TITÁN Gimnasio">
+      <img src="imagenes/logo.png" alt="Logo TITÁN Gimnasio">
+    </a>
+
+    <nav id="navMenu">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#novedades">Novedades</a>
+      <a href="#clases">Clases</a>
+      <a href="#entrenadores">Entrenadores</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Horarios y Ubicación</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://www.instagram.com/titan_mdz/" target="_blank" rel="noopener noreferrer" class="social-pill ig" aria-label="Instagram @titan_mdz" title="Seguinos en Instagram @titan_mdz">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+        <span>@titan_mdz</span>
+      </a>
+
+      <a href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%20Gimnasio!%20Quisiera%20consultar%20horarios%20y%20clases." target="_blank" rel="noopener noreferrer" class="social-pill wa" aria-label="WhatsApp TITÁN Gimnasio" title="Escribinos por WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </a>
+
+      <a href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%20Gimnasio!%20Quiero%20reservar%20mi%20clase." target="_blank" rel="noopener noreferrer" class="btn-header">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Reservá tu clase</span>
+      </a>
+
+      <button class="menu-toggle" id="menuBtn" aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <!-- BOTONES FLOTANTES DE REDES SOCIALES -->
+  <aside class="floating-socials" aria-label="Accesos directos a redes sociales">
+    <a href="https://www.instagram.com/titan_mdz/" target="_blank" rel="noopener noreferrer" class="float-btn ig" aria-label="Instagram @titan_mdz">
+      <span class="float-tooltip">Seguinos en @titan_mdz</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    </a>
+
+    <a href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%20Gimnasio!%20Quisiera%20consultar%20horarios%20y%20clases." target="_blank" rel="noopener noreferrer" class="float-btn wa" aria-label="WhatsApp TITÁN Gimnasio">
+      <span class="float-tooltip">Chateá por WhatsApp</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- HERO -->
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-stripe-left" aria-hidden="true"></div>
+      <div class="hero-stripe-right" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">Entrenamiento · Salud · Bienestar</div><p class="photo-note"></p>
+        <h1>TU MEJOR VERSIÓN ESTÁ EN <span>TITAN</span></h1>
+        <p>No hay excusas, solo horarios para romperla. Abrimos temprano, cerramos tarde y el objetivo sigue siendo el mismo: convertirte en tu mejor versión.</p>
+
+        <div class="hero-hours-strip">
+          <span class="hero-hour-chip"><strong>Lun – Vie:</strong> 6:30 a 00:00</span>
+          <span class="hero-hour-chip"><strong>Sáb y Feriados:</strong> 9:00 a 21:00</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a class="btn-pill red" href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%21%20Quiero%20empezar%20a%20entrenar." target="_blank" rel="noopener noreferrer">Empezá hoy</a>
+          <a href="#contacto" class="btn-pill dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+            <span>Horarios y ubicación</span>
+          </a>
+
+          <a href="#galeria" class="btn-pill dark">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>
+            </svg>
+            <span>Conocé el gimnasio</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Barra de 4 pilares -->
+      <div class="pillars-wrapper">
+        <div class="pillars-bar">
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>
+            </svg>
+            <span>Musculación</span>
+          </div>
+
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="13" cy="4" r="2"/>
+              <path d="M7 21l3-7 3 2 4-5M6 13l4-3 4 1 3-3"/>
+            </svg>
+            <span>Funcional</span>
+          </div>
+
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-5.5A5.5 5.5 0 0 1 21 12c-2 4.5-9 9-9 9z"/>
+              <path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17"/>
+            </svg>
+            <span>Salud y Bienestar</span>
+          </div>
+
+          <div class="pillar-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="7" r="3"/>
+              <circle cx="6" cy="9" r="2.5"/>
+              <circle cx="18" cy="9" r="2.5"/>
+              <path d="M3 19c0-2.5 2-4 4.5-4M16.5 15c2.5 0 4.5 1.5 4.5 4M7.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5"/>
+            </svg>
+            <span>Acompañamiento<br>Profesional</span>
+          </div>
+        </div>
+
+        <a href="#nosotros" class="scroll-down-btn" aria-label="Bajar a Nosotros">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="novedades" class="content-sec">
+<div class="sec-header"><div class="sec-tag">No te pierdas nada</div><h2 class="sec-title">Novedades y promociones</h2></div>
+<div id="newsGrid" class="news-grid"></div>
+<p id="newsEmpty" class="news-empty">Próximamente, nuevas promociones y novedades de TITÁN. Seguinos en Instagram.</p>
+</section>
+    <section id="nosotros" class="content-sec">
+      <div class="sec-header">
+        <div class="sec-tag">Quiénes somos</div>
+        <h2 class="sec-title">Un gimnasio pensado para tu evolución</h2>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Equipamiento Completo</h3>
+          <p>Máquinas de musculación, discos, poleas y bicicletas de indoor en Rodeo del Medio, Maipú, Mendoza.</p>
+        </article>
+        <article class="card">
+          <h3>Constancia y Progreso</h3>
+          <p>Entrená fuerte, entrená en serio, entrená en TITÁN con franja horaria amplia de lunes a sábados y feriados.</p>
+        </article>
+        <article class="card">
+          <h3>Seguimiento Real</h3>
+          <p>Profesores en sala para corregir técnica, armar tu planificación y acompañarte en cada etapa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CLASES -->
+    <section id="clases" class="content-sec">
+      <div class="sec-header">
+        <div class="sec-tag">Actividades</div>
+        <h2 class="sec-title">Nuestras clases y disciplinas</h2>
+      </div>
+      <div class="grid-cards">
+        <article class="card"><img class="activity-image" src="https://images.unsplash.com/photo-1534368270820-9de3d8053204?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Imagen ilustrativa de entrenamiento" loading="lazy" decoding="async"><div class="activity-body">
+          <h3>Musculación & Hipertrofia</h3>
+          <p>Trabajo progresivo de fuerza, masa muscular y recomposición corporal guiado por objetivos.</p>
+        <a class="activity-link" href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%21%20Quisiera%20consultar%20por%20esta%20actividad." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a></div></article>
+        <article class="card"><img class="activity-image" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Imagen ilustrativa de entrenamiento" loading="lazy" decoding="async"><div class="activity-body">
+          <h3>Entrenamiento Funcional</h3>
+          <p>Circuitos dinámicos para mejorar resistencia cardiovascular, agilidad y potencia.</p>
+        <a class="activity-link" href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%21%20Quisiera%20consultar%20por%20esta%20actividad." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a></div></article>
+        <article class="card"><img class="activity-image" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Imagen ilustrativa de entrenamiento" loading="lazy" decoding="async"><div class="activity-body">
+          <h3>Indoor & Cardio</h3>
+          <p>Sesiones de pedaleo y acondicionamiento aeróbico para sumar resistencia y quema calórica.</p>
+        <a class="activity-link" href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%21%20Quisiera%20consultar%20por%20esta%20actividad." target="_blank" rel="noopener noreferrer">Consultar por WhatsApp →</a></div></article>
+      </div>
+    <p class="photo-note">Fotografías de actividades ilustrativas (Unsplash). Conocé las instalaciones reales en nuestro reel e Instagram.</p>
+    </section>
+
+    <!-- ENTRENADORES -->
+    <section id="entrenadores" class="content-sec">
+      <div class="sec-header">
+        <div class="sec-tag">Staff</div>
+        <h2 class="sec-title">Equipo profesional</h2>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Instructores de Sala</h3>
+          <p>Asistencia permanente en ejecución de ejercicios, cargas y progresiones seguras.</p>
+        </article>
+        <article class="card">
+          <h3>Profesores de Funcional</h3>
+          <p>Clases dinámicas adaptadas a la condición física de cada alumno.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERÍA CON VIDEO EN AUTOPLAY Y LOOP -->
+    <section id="galeria" class="content-sec">
+      <div class="sec-header">
+        <div class="sec-tag">Instalaciones</div>
+        <h2 class="sec-title">Conocé TITÁN por dentro</h2>
+      </div>
+
+      <div class="gallery-layout">
+        <div class="video-frame">
+          <span class="video-badge">● Reel TITÁN</span>
+          <video
+            id="titanVideo"
+            src="imagenes/01.mp4"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            controls
+          ></video>
+        </div>
+
+        <div class="gallery-side">
+          <article class="card">
+            <h3>Fuerza, Discos y Poleas</h3>
+            <p>Equipamiento listo para entrenar con intensidad, seguridad y progresión en cada sesión.</p>
+          </article>
+          <article class="card">
+            <h3>Indoor y Acondicionamiento</h3>
+            <p>Sector de bicicletas y circuitos para potenciar tu resistencia física durante todo el año.</p>
+          </article>
+          <article class="card">
+            <h3>Más Videos en @titan_mdz</h3>
+            <p>Seguí nuestras publicaciones y novedades diarias en <a href="https://www.instagram.com/titan_mdz/" target="_blank" rel="noopener noreferrer" style="color:var(--red-bright);font-weight:700;">@titan_mdz</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORARIOS, UBICACIÓN (GOOGLE MAPS) Y REDES DESTACADAS -->
+    <section id="contacto" class="content-sec">
+      <div class="sec-header">
+        <div class="sec-tag">Horarios, ubicación y canales directos</div>
+        <h2 class="sec-title">Horarios de TITÁN y Cómo Llegar</h2>
+      </div>
+
+      <!-- Bloque principal de Horarios -->
+      <div class="hours-showcase">
+        <div class="hours-top">
+          <h3>🕣 Horarios de TITÁN</h3>
+          <span id="gymStatusBadge" class="status-badge">
+            <span class="status-dot"></span>
+            <span id="gymStatusText">Consultá horarios</span>
+          </span>
+        </div>
+
+        <div class="hours-grid">
+          <div class="hour-box">
+            <div class="hour-days">Lunes a Viernes</div>
+            <div class="hour-time">6:30 – 00:00</div>
+          </div>
+
+          <div class="hour-box">
+            <div class="hour-days">Sábados y Feriados</div>
+            <div class="hour-time">9:00 – 21:00</div>
+          </div>
+        </div>
+
+        <p class="hours-motto">
+          No hay excusas, solo horarios para romperla. Abrimos temprano, cerramos tarde y el objetivo sigue siendo el mismo: convertirte en tu mejor versión. ⚡️
+        </p>
+      </div>
+
+      <!-- Tarjetas de Ubicación (Google Maps) y Teléfono -->
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Ubicación en Google Maps</h3>
+          <p>Antonio Machado M5507, M5529 .</p>
+          <a href="https://www.google.com/maps/place/TIT%C3%81N+GIMNASIO/@-32.9947086,-68.6800237,17z/data=!3m1!4b1!4m6!3m5!1s0x967e6ddaf81fc337:0x4f8f411c74442ff9!8m2!3d-32.9947086!4d-68.6800237!16s%2Fg%2F11z76dfmqc?entry=ttu" target="_blank" rel="noopener noreferrer" class="map-link-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Abrir en Google Maps</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <h3>Teléfono y WhatsApp</h3>
+          <p>Consultas y reservas directas al <strong>0261 600-5569</strong>.</p>
+          <a href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%20Gimnasio!%20Quisiera%20consultar%20horarios%20y%20clases." target="_blank" rel="noopener noreferrer" class="map-link-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Chatear ahora</span>
+          </a>
+        </article>
+      </div>
+
+      <iframe class="map-embed" title="Ubicación de TITÁN Gimnasio" src="https://maps.google.com/maps?q=-32.9947086,-68.6800237&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <!-- Banner principal de Redes Sociales -->
+      <div class="social-banner">
+        <div class="social-banner-text">
+          <h3>Sumate a nuestra comunidad</h3>
+          <p>Mirá rutinas, fotos del gimnasio en <strong>@titan_mdz</strong> o reservá tu clase al instante por WhatsApp.</p>
+        </div>
+
+        <div class="social-banner-actions">
+          <a href="https://www.instagram.com/titan_mdz/" target="_blank" rel="noopener noreferrer" class="btn-social-big ig">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Seguinos en @titan_mdz</span>
+          </a>
+
+          <a href="https://wa.me/5492616005569?text=Hola%20TIT%C3%81N%20Gimnasio!%20Quisiera%20consultar%20horarios%20y%20clases." target="_blank" rel="noopener noreferrer" class="btn-social-big wa">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg>
+            <span>Escribinos por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="cta-final"><h2>EL CAMBIO EMPIEZA HOY.</h2><p>Sumate a la comunidad TITÁN.</p><a class="btn-pill red" href="https://wa.me/5492616005569" target="_blank" rel="noopener noreferrer">Quiero empezar a entrenar</a></section>
+  </main>
+
+    <footer>
+    <a class="footer-brand" href="#inicio" aria-label="TITÁN Gimnasio - Volver al inicio">
+      <img src="imagenes/logo.png" alt="Logo TITÁN Gimnasio" loading="lazy">
+    </a>
+    <span>© 2026 TITÁN </span>
+    <div class="footer-links">
+      <a href="https://www.google.com/maps/place/TIT%C3%81N+GIMNASIO/@-32.9947086,-68.6800237,17z/data=!3m1!4b1!4m6!3m5!1s0x967e6ddaf81fc337:0x4f8f411c74442ff9!8m2!3d-32.9947086!4d-68.6800237!16s%2Fg%2F11z76dfmqc?entry=ttu" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      <a href="https://www.instagram.com/titan_mdz/" target="_blank" rel="noopener noreferrer" style="color:var(--red-bright);font-weight:700;">@titan_mdz</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = navMenu.querySelectorAll('a');
+    const titanVideo = document.getElementById('titanVideo');
+    const statusBadge = document.getElementById('gymStatusBadge');
+    const statusText = document.getElementById('gymStatusText');
+
+    menuBtn.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', String(navMenu.classList.toggle('open')));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        navLinks.forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    if (titanVideo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      titanVideo.muted = true;
+      titanVideo.play().catch(() => {});
+
+    }
+
+    function updateStatus() {
+      const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/Argentina/Mendoza',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+      const part = type => parts.find(p=>p.type===type).value;
+      const day=part('weekday'), minutes=Number(part('hour'))*60+Number(part('minute'));
+      const open=day==='Sat' ? minutes>=540 && minutes<1260 : day!=='Sun' && minutes>=390;
+      statusBadge.classList.toggle('closed',!open);
+      statusText.textContent=(open?'Abierto según horario habitual':'Cerrado según horario habitual')+' · Feriados: consultar';
+    }
+    updateStatus(); setInterval(updateStatus,60000);
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});
+      document.querySelectorAll('.content-sec .sec-header,.content-sec .card').forEach(el=>{el.classList.add('reveal');observer.observe(el);});
+      document.body.classList.add('reveal-ready');
+    }
+  </script>
+<script id="newsData" type="application/json">[{"type": "Promoción especial de diciembre", "title": " ¡Por todo diciembre, inscripción GRATIS!", "desc": "¡Ya no hay más excusas! Antes de empezar el 2027, empezá a construir tu mejor versión. ¡Aprovechá ya!", "video": "imagenes/02.mp4", "image": "", "expires": "2026-12-31"}]</script>
+<script>
+(()=>{const $=id=>document.getElementById(id);let posts=JSON.parse($('newsData').textContent);const local=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+function render(){const grid=$('newsGrid');grid.replaceChildren();$('newsEmpty').hidden=posts.some(p=>local||!p.expires||new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Mendoza'}).format(new Date())<=p.expires);posts.forEach((p,i)=>{const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Mendoza'}).format(new Date());if(!local&&p.expires&&today>p.expires)return;const a=document.createElement('article');a.className='card news-card';if(p.video){a.classList.add('news-video-card');const v=document.createElement('video');v.src=p.video;v.controls=true;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;a.append(v)}if(p.image){const im=document.createElement('img');im.src=p.image;im.alt=p.title;im.loading='lazy';a.append(im)}const b=document.createElement('div');b.className='news-body';const tag=document.createElement('div');tag.className='sec-tag';tag.textContent=p.type;const h=document.createElement('h3');h.textContent=p.title;const d=document.createElement('p');d.textContent=p.desc;const link=document.createElement('a');link.className='btn-pill red';link.href='https://wa.me/5492616005569?text='+encodeURIComponent('Hola TITÁN! Quisiera consultar por '+p.title);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consultar por WhatsApp';b.append(tag,h,d);if(p.expires){const end=document.createElement('p');end.textContent='Válida hasta el '+p.expires.split('-').reverse().join('/');b.append(end)}b.append(link);a.append(b);grid.append(a)})}
+render();})();
+</script>
+</body>
+</html>
+
